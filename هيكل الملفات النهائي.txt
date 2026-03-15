@@ -1,0 +1,26 @@
+school_system/
+│
+├── config.php
+├── conn.php
+├── functions.php
+├── auth.php
+├── login.php
+├── logout.php
+├── install.php
+│
+├── teacher/
+│   ├── dashboard.php
+│   └── attendance.php
+│
+├── admin/
+│   ├── dashboard.php
+│   └── ...
+│
+├── parent/
+│   └── dashboard.php
+│
+├── counselor/
+│   └── dashboard.php
+│
+└── maintenance/
+    └── dashboard.php

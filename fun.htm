@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل دوال النظام - نظام المدرسة الذكية</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+        }
+        
+        body {
+            background: #f0f2f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            border-bottom: 4px solid #00c9b7;
+        }
+        
+        .header h1 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+        
+        .header .version {
+            display: inline-block;
+            background: #00c9b7;
+            color: #1e3c72;
+            padding: 5px 20px;
+            border-radius: 20px;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        
+        .search-box {
+            padding: 20px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            font-size: 1em;
+        }
+        
+        .search-box input:focus {
+            border-color: #00c9b7;
+            outline: none;
+        }
+        
+        .categories {
+            display: flex;
+            gap: 10px;
+            padding: 20px;
+            flex-wrap: wrap;
+            background: white;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .category-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 20px;
+            background: #e9ecef;
+            color: #495057;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.95em;
+        }
+        
+        .category-btn:hover {
+            background: #1e3c72;
+            color: white;
+        }
+        
+        .category-btn.active {
+            background: #1e3c72;
+            color: white;
+        }
+        
+        .functions-list {
+            padding: 20px;
+        }
+        
+        .function-card {
+            background: white;
+            border: 1px solid #dee2e6;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+        
+        .function-card:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+        }
+        
+        .function-header {
+            background: #f8f9fa;
+            padding: 15px 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid transparent;
+        }
+        
+        .function-header.expanded {
+            border-bottom-color: #00c9b7;
+            background: #e2f0fd;
+        }
+        
+        .function-name {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #1e3c72;
+            direction: ltr;
+            text-align: left;
+        }
+        
+        .function-category {
+            background: #00c9b7;
+            color: #1e3c72;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+        
+        .function-details {
+            display: none;
+            padding: 20px;
+            background: white;
+        }
+        
+        .function-details.expanded {
+            display: block;
+        }
+        
+        .detail-section {
+            margin-bottom: 20px;
+        }
+        
+        .detail-title {
+            font-weight: bold;
+            color: #1e3c72;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .detail-title i {
+            color: #00c9b7;
+        }
+        
+        .detail-content {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: monospace;
+            direction: ltr;
+            text-align: left;
+            border-right: 3px solid #00c9b7;
+        }
+        
+        .param-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        
+        .param-table th {
+            background: #1e3c72;
+            color: white;
+            padding: 8px;
+            text-align: center;
+        }
+        
+        .param-table td {
+            padding: 8px;
+            border: 1px solid #dee2e6;
+        }
+        
+        .param-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        .example-code {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 8px;
+            direction: ltr;
+            text-align: left;
+            font-family: monospace;
+        }
+        
+        .stats {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-top: 1px solid #dee2e6;
+            color: #666;
+        }
+        
+        .footer {
+            background: #343a40;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9em;
+        }
+        
+        .expand-all {
+            background: #1e3c72;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 20px;
+        }
+        
+        @media print {
+            .search-box, .categories, .expand-all, .stats {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 دليل دوال النظام</h1>
+            <p>نظام المدرسة الذكية - الإصدار 7.0</p>
+            <div class="version">النسخة النهائية المثالية</div>
+        </div>
+        
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="🔍 بحث عن دالة...">
+        </div>
+        
+        <div class="categories" id="categories">
+            <button class="category-btn active" onclick="filterCategory('all')">الكل</button>
+            <button class="category-btn" onclick="filterCategory('database')">قاعدة البيانات</button>
+            <button class="category-btn" onclick="filterCategory('security')">الأمان</button>
+            <button class="category-btn" onclick="filterCategory('users')">المستخدمين</button>
+            <button class="category-btn" onclick="filterCategory('students')">الطلاب</button>
+            <button class="category-btn" onclick="filterCategory('classes')">الفصول</button>
+            <button class="category-btn" onclick="filterCategory('subjects')">المواد</button>
+            <button class="category-btn" onclick="filterCategory('assignments')">التوزيعات</button>
+            <button class="category-btn" onclick="filterCategory('attendance')">التحضير</button>
+            <button class="category-btn" onclick="filterCategory('substitutions')">حصص الانتظار</button>
+            <button class="category-btn" onclick="filterCategory('referrals')">الإحالات</button>
+            <button class="category-btn" onclick="filterCategory('evidence')">الشواهد</button>
+            <button class="category-btn" onclick="filterCategory('seasons')">المواسم</button>
+            <button class="category-btn" onclick="filterCategory('calendar')">الخطة</button>
+            <button class="category-btn" onclick="filterCategory('alerts')">التنبيهات</button>
+            <button class="category-btn" onclick="filterCategory('stats')">الإحصائيات</button>
+            <button class="category-btn" onclick="filterCategory('status')">الحالات</button>
+            <button class="category-btn" onclick="filterCategory('format')">التنسيق</button>
+            <button class="category-btn" onclick="filterCategory('csv')">CSV</button>
+            <button class="category-btn" onclick="filterCategory('logs')">سجل النشاطات</button>
+            <button class="category-btn" onclick="filterCategory('upgrade')">الترقيات</button>
+        </div>
+        
+        <button class="expand-all" onclick="toggleAll()">🔽 فتح الكل / إغلاق الكل</button>
+        
+        <div class="functions-list" id="functionsList"></div>
+        
+        <div class="stats" id="stats"></div>
+        
+        <div class="footer">
+            <p>© 2026 نظام المدرسة الذكية - إعداد أبو معاذ (عبدالعزيز ملكدي)</p>
+        </div>
+    </div>
+    
+    <script>
+        // بيانات الدوال (مصفوفة تحتوي على كل الدوال)
+        const functions = [
+            // ==================== قاعدة البيانات ====================
+            {
+                name: "dbExec($sql, $params = [], $mode = 'all')",
+                category: "database",
+                description: "المحرك الرئيسي لتنفيذ جميع استعلامات قاعدة البيانات",
+                params: [
+                    { name: "sql", type: "string", desc: "استعلام SQL مع علامات ?" },
+                    { name: "params", type: "array", desc: "مصفوفة المعاملات للربط" },
+                    { name: "mode", type: "string", desc: "all, row, value, insert, update, delete" }
+                ],
+                returns: "mixed - النتيجة حسب نوع الاستعلام",
+                example: "dbExec(\"SELECT * FROM users WHERE id=?\", [5], 'row')",
+                notes: "هذه هي الدالة الأساسية التي تعتمد عليها كل الدوال الأخرى"
+            },
+            {
+                name: "dbRow($sql, $params = [])",
+                category: "database",
+                description: "جلب صف واحد من قاعدة البيانات",
+                params: [
+                    { name: "sql", type: "string", desc: "استعلام SQL" },
+                    { name: "params", type: "array", desc: "معاملات الاستعلام" }
+                ],
+                returns: "array|null - بيانات الصف أو null",
+                example: "$user = dbRow(\"SELECT * FROM users WHERE id=?\", [5]);"
+            },
+            {
+                name: "dbAll($sql, $params = [])",
+                category: "database",
+                description: "جلب جميع الصفوف من قاعدة البيانات",
+                params: [
+                    { name: "sql", type: "string", desc: "استعلام SQL" },
+                    { name: "params", type: "array", desc: "معاملات الاستعلام" }
+                ],
+                returns: "array - مصفوفة النتائج",
+                example: "$users = dbAll(\"SELECT * FROM users WHERE role=?\", ['teacher']);"
+            },
+            {
+                name: "dbVal($sql, $params = [])",
+                category: "database",
+                description: "جلب قيمة واحدة من قاعدة البيانات",
+                params: [
+                    { name: "sql", type: "string", desc: "استعلام SQL" },
+                    { name: "params", type: "array", desc: "معاملات الاستعلام" }
+                ],
+                returns: "mixed - القيمة المطلوبة",
+                example: "$count = dbVal(\"SELECT COUNT(*) FROM users\");"
+            },
+            {
+                name: "dbIns($sql, $params = [])",
+                category: "database",
+                description: "إدراج سجل جديد وإرجاع معرفه",
+                params: [
+                    { name: "sql", type: "string", desc: "استعلام INSERT" },
+                    { name: "params", type: "array", desc: "معاملات الاستعلام" }
+                ],
+                returns: "int|bool - معرف السجل الجديد أو false",
+                example: "$id = dbIns(\"INSERT INTO users (name) VALUES (?)\", ['أحمد']);"
+            },
+            {
+                name: "dbUpd($sql, $params = [])",
+                category: "database",
+                description: "تحديث سجل",
+                params: [
+                    { name: "sql", type: "string", desc: "استعلام UPDATE" },
+                    { name: "params", type: "array", desc: "معاملات الاستعلام" }
+                ],
+                returns: "bool - نجاح أو فشل",
+                example: "$result = dbUpd(\"UPDATE users SET name=? WHERE id=?\", ['خالد', 5]);"
+            },
+            
+            // ==================== الأمان ====================
+            {
+                name: "clean($d)",
+                category: "security",
+                description: "تنظيف المدخلات من الأكواد الضارة",
+                params: [
+                    { name: "d", type: "string", desc: "النص المراد تنظيفه" }
+                ],
+                returns: "string - النص بعد التنظيف",
+                example: "$name = clean($_POST['name']);"
+            },
+            {
+                name: "isLogged()",
+                category: "security",
+                description: "التحقق من تسجيل دخول المستخدم",
+                params: [],
+                returns: "bool - true إذا كان المستخدم مسجل دخوله",
+                example: "if (isLogged()) { echo 'مرحباً'; }"
+            },
+            {
+                name: "hasRole($r)",
+                category: "security",
+                description: "التحقق من صلاحية المستخدم (تدعم نصاً أو مصفوفة)",
+                params: [
+                    { name: "r", type: "string|array", desc: "الصلاحية المطلوبة (admin, teacher, ...)" }
+                ],
+                returns: "bool - true إذا كان المستخدم يملك الصلاحية",
+                example: "if (hasRole(['admin', 'teacher'])) { ... }"
+            },
+            {
+                name: "redirect($u)",
+                category: "security",
+                description: "إعادة توجيه المستخدم إلى صفحة أخرى",
+                params: [
+                    { name: "u", type: "string", desc: "الرابط المراد التوجيه إليه" }
+                ],
+                returns: "void - لا ترجع قيمة",
+                example: "redirect('login.php');"
+            },
+            {
+                name: "token($l = 32)",
+                category: "security",
+                description: "توليد رمز عشوائي آمن",
+                params: [
+                    { name: "l", type: "int", desc: "طول الرمز (بالبت)" }
+                ],
+                returns: "string - رمز عشوائي",
+                example: "$csrf_token = token(32);"
+            },
+            
+            // ==================== المستخدمين ====================
+            {
+                name: "currentUser()",
+                category: "users",
+                description: "الحصول على بيانات المستخدم الحالي",
+                params: [],
+                returns: "array|null - بيانات المستخدم أو null",
+                example: "$user = currentUser(); echo $user['Full_Name'];"
+            },
+            {
+                name: "userById($id)",
+                category: "users",
+                description: "الحصول على مستخدم بواسطة المعرف",
+                params: [
+                    { name: "id", type: "int", desc: "معرف المستخدم" }
+                ],
+                returns: "array|null - بيانات المستخدم",
+                example: "$teacher = userById(5);"
+            },
+            {
+                name: "allStaff()",
+                category: "users",
+                description: "جلب جميع الموظفين (عدا أولياء الأمور) مرتبين حسب الرتبة",
+                params: [],
+                returns: "array - مصفوفة الموظفين",
+                example: "$staff = allStaff(); foreach ($staff as $s) { echo $s['Full_Name']; }"
+            },
+            {
+                name: "usersByRole($role)",
+                category: "users",
+                description: "جلب المستخدمين حسب الدور",
+                params: [
+                    { name: "role", type: "string", desc: "الدور المطلوب" }
+                ],
+                returns: "array - مصفوفة المستخدمين",
+                example: "$teachers = usersByRole('teacher');"
+            },
+            {
+                name: "usernameAvail($user, $exclude = 0)",
+                category: "users",
+                description: "التحقق من توفر اسم المستخدم",
+                params: [
+                    { name: "user", type: "string", desc: "اسم المستخدم" },
+                    { name: "exclude", type: "int", desc: "معرف مستثنى (للتحديث)" }
+                ],
+                returns: "bool - true إذا كان الاسم متاحاً",
+                example: "if (usernameAvail('ahmed')) { // يمكن استخدامه }"
+            },
+            {
+                name: "changePwd($id, $pwd)",
+                category: "users",
+                description: "تغيير كلمة مرور المستخدم",
+                params: [
+                    { name: "id", type: "int", desc: "معرف المستخدم" },
+                    { name: "pwd", type: "string", desc: "كلمة المرور الجديدة" }
+                ],
+                returns: "bool - نجاح أو فشل",
+                example: "changePwd(5, 'newpass123');"
+            },
+            {
+                name: "addUser($d)",
+                category: "users",
+                description: "إضافة مستخدم جديد",
+                params: [
+                    { name: "d", type: "array", desc: "بيانات المستخدم" }
+                ],
+                returns: "int|bool - معرف المستخدم الجديد أو false",
+                example: "$id = addUser(['name'=>'أحمد','user'=>'ahmed','pass'=>'123','role'=>'teacher']);"
+            },
+            {
+                name: "updateUser($id, $d)",
+                category: "users",
+                description: "تحديث بيانات مستخدم",
+                params: [
+                    { name: "id", type: "int", desc: "معرف المستخدم" },
+                    { name: "d", type: "array", desc: "البيانات المراد تحديثها" }
+                ],
+                returns: "bool - نجاح أو فشل",
+                example: "updateUser(5, ['email'=>'new@email.com']);"
+            },
+            {
+                name: "deleteUser($id, $soft = true)",
+                category: "users",
+                description: "حذف مستخدم (soft delete أو hard delete)",
+                params: [
+                    { name: "id", type: "int", desc: "معرف المستخدم" },
+                    { name: "soft", type: "bool", desc: "true: تعطيل فقط، false: حذف نهائي" }
+                ],
+                returns: "bool - نجاح أو فشل",
+                example: "deleteUser(5); // تعطيل المستخدم"
+            },
+            
+            // ==================== الطلاب ====================
+            {
+                name: "studentById($id)",
+                category: "students",
+                description: "الحصول على طالب بواسطة المعرف",
+                params: [
+                    { name: "id", type: "int", desc: "معرف الطالب" }
+                ],
+                returns: "array|null - بيانات الطالب",
+                example: "$student = studentById(123456789);"
+            },
+            {
+                name: "studentsByClass($cid)",
+                category: "students",
+                description: "جلب طلاب فصل معين",
+                params: [
+                    { name: "cid", type: "string", desc: "معرف الفصل (مثل '1a')" }
+                ],
+                returns: "array - مصفوفة الطلاب",
+                example: "$class_students = studentsByClass('1a');"
+            },
+            {
+                name: "studentsByGuardian($mob)",
+                category: "students",
+                description: "جلب أبناء ولي الأمر",
+                params: [
+                    { name: "mob", type: "string", desc: "جوال ولي الأمر" }
+                ],
+                returns: "array - مصفوفة الطلاب",
+                example: "$children = studentsByGuardian('0555555555');"
+            },
+            {
+                name: "studentClass($sid)",
+                category: "students",
+                description: "الحصول على فصل الطالب",
+                params: [
+                    { name: "sid", type: "int", desc: "معرف الطالب" }
+                ],
+                returns: "array|null - بيانات الفصل",
+                example: "$class = studentClass(123456789);"
+            },
+            {
+                name: "searchStudents($q)",
+                category: "students",
+                description: "البحث عن طلاب",
+                params: [
+                    { name: "q", type: "string", desc: "كلمة البحث" }
+                ],
+                returns: "array - نتائج البحث",
+                example: "$results = searchStudents('محمد');"
+            },
+            {
+                name: "studentStats($id)",
+                category: "students",
+                description: "إحصائيات الطالب (حضور، غياب، سلوك، إيجابيات)",
+                params: [
+                    { name: "id", type: "int", desc: "معرف الطالب" }
+                ],
+                returns: "array - إحصائيات الطالب",
+                example: "$stats = studentStats(123456789); echo $stats['present'];"
+            },
+            {
+                name: "addStudent($d)",
+                category: "students",
+                description: "إضافة طالب جديد",
+                params: [
+                    { name: "d", type: "array", desc: "بيانات الطالب" }
+                ],
+                returns: "int|bool - معرف الطالب الجديد أو false",
+                example: "$id = addStudent(['id'=>123, 'name'=>'محمد', 'gname'=>'أحمد', 'gmobile'=>'0555...']);"
+            },
+            {
+                name: "updateStudent($id, $d)",
+                category: "students",
+                description: "تحديث بيانات طالب",
+                params: [
+                    { name: "id", type: "int", desc: "معرف الطالب" },
+                    { name: "d", type: "array", desc: "البيانات المراد تحديثها" }
+                ],
+                returns: "bool - نجاح أو فشل",
+                example: "updateStudent(123, ['mobile'=>'0555555555']);"
+            },
+            {
+                name: "deleteStudent($id, $soft = true)",
+                category: "students",
+                description: "حذف طالب",
+                params: [
+                    { name: "id", type: "int", desc: "معرف الطالب" },
+                    { name: "soft", type: "bool", desc: "true: تعطيل فقط، false: حذف نهائي" }
+                ],
+                returns: "bool - نجاح أو فشل",
+                example: "deleteStudent(123); // تعطيل الطالب"
+            },
+            
+            // ==================== الفصول ====================
+            {
+                name: "allClasses()",
+                category: "classes",
+                description: "جلب جميع الفصول النشطة",
+                params: [],
+                returns: "array - مصفوفة الفصول",
+                example: "$classes = allClasses();"
+            },
+            {
+                name: "classById($id)",
+                category: "classes",
+                description: "الحصول على فصل بواسطة المعرف",
+                params: [
+                    { name: "id", type: "string", desc: "معرف الفصل (مثل '1a')" }
+                ],
+                returns: "array|null - بيانات الفصل",
+                example: "$class = classById('1a');"
+            },
+            {
+                name: "addClass($id, $name, $level = 3)",
+                category: "classes",
+                description: "إضافة فصل جديد (مع استخراج المرحلة من المعرف)",
+                params: [
+                    { name: "id", type: "string", desc: "معرف الفصل (مثل '1a')" },
+                    { name: "name", type: "string", desc: "اسم الفصل (مثل 'الأول ثانوي أ')" },
+                    { name: "level", type: "int", desc: "معرف المرحلة" }
+                ],
+                returns: "int|bool - معرف الفصل الجديد أو false",
+                example: "addClass('1a', 'الأول ثانوي أ', 3);"
+            },
+            {
+                name: "updateClass($id, $d)",
+                category: "classes",
+                description: "تحديث بيانات فصل",
+                params: [
+                    { name: "id", type: "string", desc: "معرف الفصل" },
+                    { name: "d", type: "array", desc: "البيانات المراد تحديثها" }
+                ],
+                returns: "bool - نجاح أو فشل",
+                example: "updateClass('1a', ['Class_Name'=>'الأول ثانوي أ']);"
+            },
+            {
+                name: "deleteClass($id)",
+                category: "classes",
+                description: "حذف فصل (soft delete) - يمنع إذا كان به طلاب",
+                params: [
+                    { name: "id", type: "string", desc: "معرف الفصل" }
+                ],
+                returns: "bool - نجاح أو فشل",
+                example: "deleteClass('1a');"
+            },
+            {
+                name: "classStats()",
+                category: "classes",
+                description: "إحصائيات الفصول (عدد الطلاب، المعلمين، ...)",
+                params: [],
+                returns: "array - إحصائيات كل فصل",
+                example: "$stats = classStats(); foreach ($stats as $s) { echo $s['Class_Name'].': '.$s['total']; }"
+            },
+            {
+                name: "ensureClass($id)",
+                category: "classes",
+                description: "التأكد من وجود فصل (للاستيراد التلقائي)",
+                params: [
+                    { name: "id", type: "string", desc: "معرف الفصل" }
+                ],
+                returns: "string|null - معرف الفصل الموجود أو الجديد",
+                example: "$class_id = ensureClass('1a');"
+            },
+            
+            // ==================== المواد ====================
+            {
+                name: "allSubjects()",
+                category: "subjects",
+                description: "جلب جميع المواد النشطة",
+                params: [],
+                returns: "array - مصفوفة المواد",
+                example: "$subjects = allSubjects();"
+            },
+            {
+                name: "subjectById($id)",
+                category: "subjects",
+                description: "الحصول على مادة بواسطة المعرف",
+                params: [
+                    { name: "id", type: "int", desc: "معرف المادة" }
+                ],
+                returns: "array|null - بيانات المادة",
+                example: "$math = subjectById(1);"
+            },
+            {
+                name: "addSubject($d)",
+                category: "subjects",
+                description: "إضافة مادة جديدة",
+                params: [
+                    { name: "d", type: "array", desc: "بيانات المادة" }
+                ],
+                returns: "int|bool - معرف المادة الجديدة أو false",
+                example: "addSubject(['name'=>'الرياضيات', 'code'=>'MATH101']);"
+            },
+            {
+                name: "updateSubject($id, $d)",
+                category: "subjects",
+                description: "تحديث بيانات مادة",
+                params: [
+                    { name: "id", type: "int", desc: "معرف المادة" },
+                    { name: "d", type: "array", desc: "البيانات المراد تحديثها" }
+                ],
+                returns: "bool - نجاح أو فشل",
+                example: "updateSubject(1, ['Subject_Code'=>'MATH102']);"
+            },
+            {
+                name: "deleteSubject($id)",
+                category: "subjects",
+                description: "حذف مادة (soft delete إذا كان لها توزيعات)",
+                params: [
+                    { name: "id", type: "int", desc: "معرف المادة" }
+                ],
+                returns: "bool - نجاح أو فشل",
+                example: "deleteSubject(1);"
+            },
+            
+            // ==================== التوزيعات ====================
+            {
+                name: "allAssignments()",
+                category: "assignments",
+                description: "جلب جميع التوزيعات مع أسماء المعلمين والمواد والفصول",
+                params: [],
+                returns: "array - مصفوفة التوزيعات",
+                example: "$assignments = allAssignments();"
+            },
+            {
+                name: "assignmentsByTeacher($tid)",
+                category: "assignments",
+                description: "جلب توزيعات معلم معين",
+                params: [
+                    { name: "tid", type: "int", desc: "معرف المعلم" }
+                ],
+                returns: "array - مصفوفة التوزيعات",
+                example: "$my_assignments = assignmentsByTeacher(5);"
+            },
+            {
+                name: "addAssignment($d)",
+                category: "assignments",
+                description: "إضافة توزيع جديد (ربط معلم بمادة وفصل)",
+                params: [
+                    { name: "d", type: "array", desc: "بيانات التوزيع" }
+                ],
+                returns: "int|bool - معرف التوزيع الجديد أو false",
+                example: "addAssignment(['tid'=>5, 'sid'=>1, 'cid'=>'1a']);"
+            },
+            {
+                name: "deleteAssignment($id)",
+                category: "assignments",
+                description: "حذف توزيع (soft delete إذا كان له جدول)",
+                params: [
+                    { name: "id", type: "int", desc: "معرف التوزيع" }
+                ],
+                returns: "bool - نجاح أو فشل",
+                example: "deleteAssignment(10);"
+            },
+            
+            // ==================== التحضير ====================
+            {
+                name: "recordAttendance($sid, $schid, $code, $tid, $notes = '')",
+                category: "attendance",
+                description: "تسجيل تحضير طالب (مع معالجة حصص الانتظار)",
+                params: [
+                    { name: "sid", type: "int", desc: "معرف الطالب" },
+                    { name: "schid", type: "int", desc: "معرف الحصة" },
+                    { name: "code", type: "string", desc: "رمز الحالة (ح، غ، ش، ...)" },
+                    { name: "tid", type: "int", desc: "معرف المعلم" },
+                    { name: "notes", type: "string", desc: "ملاحظات" }
+                ],
+                returns: "bool|int - نجاح أو فشل",
+                example: "recordAttendance(123, 5, 'ح', 10);"
+            },
+            {
+                name: "attendanceRange($sid, $start, $end, $limit = 100)",
+                category: "attendance",
+                description: "جلب تحضيرات طالب في نطاق تاريخي",
+                params: [
+                    { name: "sid", type: "int", desc: "معرف الطالب" },
+                    { name: "start", type: "string", desc: "تاريخ البداية" },
+                    { name: "end", type: "string", desc: "تاريخ النهاية" },
+                    { name: "limit", type: "int", desc: "عدد النتائج" }
+                ],
+                returns: "array - سجل التحضيرات",
+                example: "$records = attendanceRange(123, '2026-01-01', '2026-01-30');"
+            },
+            {
+                name: "studentTimeline($sid, $current, $date)",
+                category: "attendance",
+                description: "مسار الطالب (آخر 4 حصص سابقة)",
+                params: [
+                    { name: "sid", type: "int", desc: "معرف الطالب" },
+                    { name: "current", type: "int", desc: "رقم الحصة الحالية" },
+                    { name: "date", type: "string", desc: "التاريخ" }
+                ],
+                returns: "array - مسار الطالب",
+                example: "$timeline = studentTimeline(123, 5, '2026-03-10');"
+            },
+            {
+                name: "studentAverage($sid, $start, $end)",
+                category: "attendance",
+                description: "حساب متوسط الطالب (من 10) في نطاق تاريخي",
+                params: [
+                    { name: "sid", type: "int", desc: "معرف الطالب" },
+                    { name: "start", type: "string", desc: "تاريخ البداية" },
+                    { name: "end", type: "string", desc: "تاريخ النهاية" }
+                ],
+                returns: "float - المتوسط من 10",
+                example: "$avg = studentAverage(123, '2026-03-01', '2026-03-31');"
+            },
+            {
+                name: "teacherSchedule($tid, $day)",
+                category: "attendance",
+                description: "جدول معلم في يوم معين (مع حصص الانتظار)",
+                params: [
+                    { name: "tid", type: "int", desc: "معرف المعلم" },
+                    { name: "day", type: "string", desc: "اسم اليوم (Sunday, Monday, ...)" }
+                ],
+                returns: "array - جدول الحصص",
+                example: "$schedule = teacherSchedule(5, 'Sunday');"
+            },
+            {
+                name: "pendingLessons($date = null)",
+                category: "attendance",
+                description: "الحصص غير المحضرة في تاريخ معين",
+                params: [
+                    { name: "date", type: "string", desc: "التاريخ" }
+                ],
+                returns: "array - قائمة الحصص",
+                example: "$pending = pendingLessons(); // حصص اليوم غير المحضرة"
+            },
+            
+            // ==================== حصص الانتظار ====================
+            {
+                name: "allSubstitutions($date = null, $status = null)",
+                category: "substitutions",
+                description: "جلب جميع حصص الانتظار",
+                params: [
+                    { name: "date", type: "string", desc: "التاريخ" },
+                    { name: "status", type: "string", desc: "الحالة (pending, completed, cancelled)" }
+                ],
+                returns: "array - قائمة حصص الانتظار",
+                example: "$subs = allSubstitutions(date('Y-m-d'), 'pending');"
+            },
+            {
+                name: "addSubstitution($d)",
+                category: "substitutions",
+                description: "إضافة حصة انتظار جديدة",
+                params: [
+                    { name: "d", type: "array", desc: "بيانات حصة الانتظار" }
+                ],
+                returns: "int|bool - معرف حصة الانتظار الجديدة أو false",
+                example: "$id = addSubstitution(['osid'=>5, 'stid'=>10, 'date'=>'2026-03-10', 'by'=>1]);"
+            },
+            {
+                name: "deleteSubstitution($id)",
+                category: "substitutions",
+                description: "حذف حصة انتظار",
+                params: [
+                    { name: "id", type: "int", desc: "معرف حصة الانتظار" }
+                ],
+                returns: "bool - نجاح أو فشل",
+                example: "deleteSubstitution(5);"
+            },
+            
+            // ==================== الإحالات ====================
+            {
+                name: "createReferral($sid, $tid, $role, $code, $logid = null, $notes = '')",
+                category: "referrals",
+                description: "إنشاء إحالة جديدة",
+                params: [
+                    { name: "sid", type: "int", desc: "معرف الطالب" },
+                    { name: "tid", type: "int", desc: "معرف المعلم المحيل" },
+                    { name: "role", type: "string", desc: "الجهة (counselor, vice_principal)" },
+                    { name: "code", type: "string", desc: "رمز السبب" },
+                    { name: "logid", type: "int", desc: "معرف سجل التحضير (اختياري)" },
+                    { name: "notes", type: "string", desc: "ملاحظات" }
+                ],
+                returns: "int|bool - معرف الإحالة الجديدة أو false",
+                example: "$rid = createReferral(123, 5, 'counselor', 'ش', null, 'تكرار الشغب');"
+            },
+            {
+                name: "allReferrals($role = null, $status = null, $sid = null)",
+                category: "referrals",
+                description: "جلب الإحالات مع إمكانية التصفية",
+                params: [
+                    { name: "role", type: "string", desc: "الجهة" },
+                    { name: "status", type: "string", desc: "الحالة" },
+                    { name: "sid", type: "int", desc: "معرف الطالب" }
+                ],
+                returns: "array - قائمة الإحالات",
+                example: "$referrals = allReferrals('counselor', 'new');"
+            },
+            {
+                name: "updateReferral($id, $status, $notes = '')",
+                category: "referrals",
+                description: "تحديث حالة إحالة",
+                params: [
+                    { name: "id", type: "int", desc: "معرف الإحالة" },
+                    { name: "status", type: "string", desc: "الحالة الجديدة" },
+                    { name: "notes", type: "string", desc: "ملاحظات الإدارة" }
+                ],
+                returns: "bool - نجاح أو فشل",
+                example: "updateReferral(5, 'completed', 'تمت متابعة الطالب');"
+            },
+            {
+                name: "countNewReferrals($role = null)",
+                category: "referrals",
+                description: "عدد الإحالات الجديدة",
+                params: [
+                    { name: "role", type: "string", desc: "الجهة (اختياري)" }
+                ],
+                returns: "int - عدد الإحالات",
+                example: "$new = countNewReferrals('counselor');"
+            },
+            
+            // ==================== الشواهد ====================
+            {
+                name: "uploadEvidence($type, $rid, $file, $uid, $desc = '', $priv = false)",
+                category: "evidence",
+                description: "رفع شاهد جديد (صورة، مستند، ...)",
+                params: [
+                    { name: "type", type: "string", desc: "نوع المرتبط (attendance, referral, ...)" },
+                    { name: "rid", type: "int", desc: "معرف السجل المرتبط" },
+                    { name: "file", type: "array", desc: "ملف $_FILES" },
+                    { name: "uid", type: "int", desc: "معرف الرافع" },
+                    { name: "desc", type: "string", desc: "وصف" },
+                    { name: "priv", type: "bool", desc: "هل خاص" }
+                ],
+                returns: "array - نتيجة العملية ['success'=>bool, 'eid'=>int, 'path'=>string, 'msg'=>string]",
+                example: "$result = uploadEvidence('attendance', 10, $_FILES['file'], 5);"
+            },
+            {
+                name: "getEvidence($type, $rid)",
+                category: "evidence",
+                description: "جلب شواهد مرتبطة بسجل",
+                params: [
+                    { name: "type", type: "string", desc: "النوع" },
+                    { name: "rid", type: "int", desc: "المعرف" }
+                ],
+                returns: "array - قائمة الشواهد",
+                example: "$evidence = getEvidence('attendance', 10);"
+            },
+            {
+                name: "deleteEvidence($id)",
+                category: "evidence",
+                description: "حذف شاهد (مع حذف الملف)",
+                params: [
+                    { name: "id", type: "int", desc: "معرف الشاهد" }
+                ],
+                returns: "bool - نجاح أو فشل",
+                example: "deleteEvidence(5);"
+            },
+            
+            // ==================== المواسم ====================
+            {
+                name: "allSeasons()",
+                category: "seasons",
+                description: "جلب جميع المواسم",
+                params: [],
+                returns: "array - قائمة المواسم",
+                example: "$seasons = allSeasons();"
+            },
+            {
+                name: "currentSeason()",
+                category: "seasons",
+                description: "الحصول على الموسم الحالي",
+                params: [],
+                returns: "array - بيانات الموسم الحالي",
+                example: "$season = currentSeason();"
+            },
+            {
+                name: "currentSeasonName()",
+                category: "seasons",
+                description: "اسم الموسم الحالي بالعربية",
+                params: [],
+                returns: "string - اسم الموسم",
+                example: "echo 'الموسم: '.currentSeasonName();"
+            },
+            {
+                name: "allTerms()",
+                category: "seasons",
+                description: "جلب جميع الفصول الدراسية (الأول، الثاني، الثالث)",
+                params: [],
+                returns: "array - قائمة الفصول",
+                example: "$terms = allTerms();"
+            },
+            {
+                name: "durationSettings($sid, $lid)",
+                category: "seasons",
+                description: "إعدادات مدة الحصص لموسم ومرحلة",
+                params: [
+                    { name: "sid", type: "int", desc: "معرف الموسم" },
+                    { name: "lid", type: "int", desc: "معرف المرحلة" }
+                ],
+                returns: "array - إعدادات المدة",
+                example: "$settings = durationSettings(1, 3); // شتوي + ثانوي"
+            },
+            
+            // ==================== الخطة ====================
+            {
+                name: "calendarDays($start = null, $end = null, $term = null)",
+                category: "calendar",
+                description: "جلب أيام الخطة الدراسية",
+                params: [
+                    { name: "start", type: "string", desc: "تاريخ البداية" },
+                    { name: "end", type: "string", desc: "تاريخ النهاية" },
+                    { name: "term", type: "int", desc: "معرف الفصل" }
+                ],
+                returns: "array - قائمة الأيام",
+                example: "$days = calendarDays('2026-01-01', '2026-12-31');"
+            },
+            {
+                name: "isAttendanceReq($date)",
+                category: "calendar",
+                description: "هل يتطلب اليوم تسجيل حضور؟",
+                params: [
+                    { name: "date", type: "string", desc: "التاريخ" }
+                ],
+                returns: "bool - true إذا كان مطلوباً",
+                example: "if (isAttendanceReq('2026-03-10')) { // تحضير }"
+            },
+            {
+                name: "generateCalendar($tid, $start, $end)",
+                category: "calendar",
+                description: "إنشاء خطة دراسية تلقائية لفصل دراسي",
+                params: [
+                    { name: "tid", type: "int", desc: "معرف الفصل الدراسي" },
+                    { name: "start", type: "string", desc: "تاريخ البداية" },
+                    { name: "end", type: "string", desc: "تاريخ النهاية" }
+                ],
+                returns: "int - عدد الأيام المولدة",
+                example: "$count = generateCalendar(1, '2026-09-01', '2027-01-15');"
+            },
+            
+            // ==================== التنبيهات ====================
+            {
+                name: "smartAlert($type, $title, $msg, $uid, $data = null)",
+                category: "alerts",
+                description: "إنشاء تنبيه ذكي",
+                params: [
+                    { name: "type", type: "string", desc: "نوع التنبيه (warning, info, success)" },
+                    { name: "title", type: "string", desc: "عنوان التنبيه" },
+                    { name: "msg", type: "string", desc: "نص التنبيه" },
+                    { name: "uid", type: "int", desc: "معرف المستخدم المستهدف" },
+                    { name: "data", type: "mixed", desc: "بيانات إضافية" }
+                ],
+                returns: "int|bool - معرف التنبيه الجديد أو false",
+                example: "smartAlert('warning', 'غياب', 'الطالب محمد غائب', 5);"
+            },
+            {
+                name: "userAlerts($uid, $unread = false)",
+                category: "alerts",
+                description: "جلب تنبيهات مستخدم",
+                params: [
+                    { name: "uid", type: "int", desc: "معرف المستخدم" },
+                    { name: "unread", type: "bool", desc: "فقط غير المقروءة" }
+                ],
+                returns: "array - قائمة التنبيهات",
+                example: "$alerts = userAlerts(5, true); // فقط غير المقروءة"
+            },
+            {
+                name: "markAlert($id)",
+                category: "alerts",
+                description: "تحديد تنبيه كمقروء",
+                params: [
+                    { name: "id", type: "int", desc: "معرف التنبيه" }
+                ],
+                returns: "bool - نجاح أو فشل",
+                example: "markAlert(10);"
+            },
+            {
+                name: "markAllAlerts($uid)",
+                category: "alerts",
+                description: "تحديد كل تنبيهات المستخدم كمقروءة",
+                params: [
+                    { name: "uid", type: "int", desc: "معرف المستخدم" }
+                ],
+                returns: "bool - نجاح أو فشل",
+                example: "markAllAlerts(5);"
+            },
+            
+            // ==================== الإحصائيات ====================
+            {
+                name: "adminStats()",
+                category: "stats",
+                description: "إحصائيات المدير (لوحة التحكم)",
+                params: [],
+                returns: "array - إحصائيات عامة",
+                example: "$stats = adminStats(); echo $stats['students'];"
+            },
+            {
+                name: "todayStatus($date = null)",
+                category: "stats",
+                description: "توزيع حالات اليوم",
+                params: [
+                    { name: "date", type: "string", desc: "التاريخ" }
+                ],
+                returns: "array - توزيع الحالات [ح=>5, غ=>2, ...]",
+                example: "$status = todayStatus();"
+            },
+            {
+                name: "topStudents($limit = 10, $start = null, $end = null)",
+                category: "stats",
+                description: "أفضل الطلاب في فترة",
+                params: [
+                    { name: "limit", type: "int", desc: "عدد النتائج" },
+                    { name: "start", type: "string", desc: "تاريخ البداية" },
+                    { name: "end", type: "string", desc: "تاريخ النهاية" }
+                ],
+                returns: "array - قائمة أفضل الطلاب",
+                example: "$top = topStudents(5);"
+            },
+            {
+                name: "subjectStats($sid, $start = null, $end = null)",
+                category: "stats",
+                description: "إحصائيات مادة دراسية",
+                params: [
+                    { name: "sid", type: "int", desc: "معرف المادة" },
+                    { name: "start", type: "string", desc: "تاريخ البداية" },
+                    { name: "end", type: "string", desc: "تاريخ النهاية" }
+                ],
+                returns: "array - إحصائيات المادة",
+                example: "$stats = subjectStats(1);"
+            },
+            
+            // ==================== الحالات ====================
+            {
+                name: "statusInfo($code)",
+                category: "status",
+                description: "معلومات الحالة (الاسم، الأيقونة، اللون)",
+                params: [
+                    { name: "code", type: "string", desc: "رمز الحالة (ح، غ، ش، ...)" }
+                ],
+                returns: "array - ['name'=>string, 'icon'=>string, 'color'=>string]",
+                example: "$info = statusInfo('ح'); echo $info['name']; // حاضر"
+            },
+            {
+                name: "statusName($c)",
+                category: "status",
+                description: "اسم الحالة",
+                params: [
+                    { name: "c", type: "string", desc: "رمز الحالة" }
+                ],
+                returns: "string - اسم الحالة",
+                example: "echo statusName('ش'); // مشاغب"
+            },
+            {
+                name: "statusIcon($c)",
+                category: "status",
+                description: "أيقونة الحالة",
+                params: [
+                    { name: "c", type: "string", desc: "رمز الحالة" }
+                ],
+                returns: "string - أيقونة الحالة",
+                example: "echo statusIcon('ج'); // 🌟"
+            },
+            {
+                name: "statusColor($c)",
+                category: "status",
+                description: "لون الحالة (class CSS)",
+                params: [
+                    { name: "c", type: "string", desc: "رمز الحالة" }
+                ],
+                returns: "string - class CSS",
+                example: "echo statusColor('غ'); // badge-absent"
+            },
+            
+            // ==================== التنسيق ====================
+            {
+                name: "fDate($d, $f = 'Y-m-d')",
+                category: "format",
+                description: "تنسيق التاريخ",
+                params: [
+                    { name: "d", type: "string", desc: "التاريخ" },
+                    { name: "f", type: "string", desc: "صيغة التنسيق" }
+                ],
+                returns: "string - التاريخ المنسق",
+                example: "echo fDate('2026-03-10'); // 2026-03-10"
+            },
+            {
+                name: "fTime($t, $f = 'H:i')",
+                category: "format",
+                description: "تنسيق الوقت",
+                params: [
+                    { name: "t", type: "string", desc: "الوقت" },
+                    { name: "f", type: "string", desc: "صيغة التنسيق" }
+                ],
+                returns: "string - الوقت المنسق",
+                example: "echo fTime('14:30:00'); // 14:30"
+            },
+            {
+                name: "fDateAr($d)",
+                category: "format",
+                description: "تاريخ بالعربية",
+                params: [
+                    { name: "d", type: "string", desc: "التاريخ" }
+                ],
+                returns: "string - التاريخ بالعربية",
+                example: "echo fDateAr('2026-03-10'); // 10 مارس 2026"
+            },
+            {
+                name: "trunc($t, $len = 100, $suf = '...')",
+                category: "format",
+                description: "اقتطاع نص",
+                params: [
+                    { name: "t", type: "string", desc: "النص" },
+                    { name: "len", type: "int", desc: "الطول المطلوب" },
+                    { name: "suf", type: "string", desc: "النهاية" }
+                ],
+                returns: "string - النص المقتطع",
+                example: "echo trunc($long_text, 50);"
+            },
+            
+            // ==================== CSV ====================
+            {
+                name: "exportCSV($data, $headers, $file)",
+                category: "csv",
+                description: "تصدير مصفوفة إلى ملف CSV",
+                params: [
+                    { name: "data", type: "array", desc: "البيانات" },
+                    { name: "headers", type: "array", desc: "عناوين الأعمدة" },
+                    { name: "file", type: "string", desc: "اسم الملف" }
+                ],
+                returns: "void - يخرج مباشرة",
+                example: "exportCSV($students, ['ID','Name'], 'students.csv');"
+            },
+            {
+                name: "exportStudentsCSV($students, $file = 'students.csv')",
+                category: "csv",
+                description: "تصدير الطلاب إلى CSV",
+                params: [
+                    { name: "students", type: "array", desc: "بيانات الطلاب" },
+                    { name: "file", type: "string", desc: "اسم الملف" }
+                ],
+                returns: "void - يخرج مباشرة",
+                example: "exportStudentsCSV($students);"
+            },
+            {
+                name: "studentsTemplate()",
+                category: "csv",
+                description: "تحميل نموذج CSV للطلاب",
+                params: [],
+                returns: "void - يخرج مباشرة",
+                example: "studentsTemplate(); // تحميل نموذج"
+            },
+            {
+                name: "importStudents($path)",
+                category: "csv",
+                description: "استيراد طلاب من ملف CSV",
+                params: [
+                    { name: "path", type: "string", desc: "مسار الملف" }
+                ],
+                returns: "array - نتيجة الاستيراد ['imported'=>int, 'updated'=>int, 'failed'=>int, 'errors'=>array]",
+                example: "$result = importStudents('uploaded_file.csv');"
+            },
+            
+            // ==================== سجل النشاطات ====================
+            {
+                name: "logAct($action, $details = '')",
+                category: "logs",
+                description: "تسجيل نشاط في سجل النظام",
+                params: [
+                    { name: "action", type: "string", desc: "الإجراء" },
+                    { name: "details", type: "string", desc: "التفاصيل" }
+                ],
+                returns: "bool - نجاح أو فشل",
+                example: "logAct('add_student', 'إضافة طالب: محمد');"
+            },
+            {
+                name: "recentActivities($limit = 20)",
+                category: "logs",
+                description: "آخر الأنشطة المسجلة",
+                params: [
+                    { name: "limit", type: "int", desc: "عدد النتائج" }
+                ],
+                returns: "array - قائمة الأنشطة",
+                example: "$activities = recentActivities(10);"
+            },
+            
+            // ==================== الترقيات ====================
+            {
+                name: "upgradeClasses()",
+                category: "upgrade",
+                description: "ترقية جدول الفصول لدعم المعرفات النصية (تشغل مرة واحدة فقط)",
+                params: [],
+                returns: "bool - نجاح أو فشل",
+                example: "if (upgradeClasses()) { echo 'تمت الترقية'; }"
+            },
+            {
+                name: "createIndexes()",
+                category: "upgrade",
+                description: "إنشاء فهارس لتحسين الأداء (تشغل مرة واحدة فقط)",
+                params: [],
+                returns: "void",
+                example: "createIndexes(); // تحسين أداء الاستعلامات"
+            }
+        ];
+        
+        // عرض الدوال
+        function displayFunctions(category = 'all', search = '') {
+            const list = document.getElementById('functionsList');
+            const stats = document.getElementById('stats');
+            let html = '';
+            let count = 0;
+            
+            const filtered = functions.filter(f => {
+                const matchCategory = category === 'all' || f.category === category;
+                const matchSearch = search === '' || 
+                    f.name.toLowerCase().includes(search.toLowerCase()) ||
+                    f.description.toLowerCase().includes(search.toLowerCase());
+                return matchCategory && matchSearch;
+            });
+            
+            filtered.forEach(f => {
+                count++;
+                html += `
+                    <div class="function-card" data-category="${f.category}">
+                        <div class="function-header" onclick="toggleFunction(this)">
+                            <span class="function-name">${f.name}</span>
+                            <span class="function-category">${getCategoryName(f.category)}</span>
+                        </div>
+                        <div class="function-details">
+                            <div class="detail-section">
+                                <div class="detail-title"><i class="fas fa-info-circle"></i> الوصف</div>
+                                <div class="detail-content">${f.description}</div>
+                            </div>
+                            
+                            <div class="detail-section">
+                                <div class="detail-title"><i class="fas fa-list"></i> المعاملات</div>
+                                <table class="param-table">
+                                    <thead>
+                                        <tr><th>المعامل</th><th>النوع</th><th>الوصف</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        ${f.params.map(p => `<tr><td>${p.name}</td><td>${p.type}</td><td>${p.desc}</td></tr>`).join('')}
+                                    </tbody>
+                                </table>
+                            </div>
+                            
+                            <div class="detail-section">
+                                <div class="detail-title"><i class="fas fa-arrow-left"></i> قيمة الإرجاع</div>
+                                <div class="detail-content">${f.returns}</div>
+                            </div>
+                            
+                            <div class="detail-section">
+                                <div class="detail-title"><i class="fas fa-code"></i> مثال</div>
+                                <pre class="example-code">${f.example}</pre>
+                            </div>
+                            
+                            ${f.notes ? `
+                            <div class="detail-section">
+                                <div class="detail-title"><i class="fas fa-sticky-note"></i> ملاحظات</div>
+                                <div class="detail-content">${f.notes}</div>
+                            </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            list.innerHTML = html || '<p style="text-align:center; padding:50px;">لا توجد دوال مطابقة للبحث</p>';
+            stats.innerHTML = `<span>📊 إجمالي الدوال: ${count}</span>`;
+        }
+        
+        function getCategoryName(cat) {
+            const names = {
+                'database': 'قاعدة البيانات',
+                'security': 'الأمان',
+                'users': 'المستخدمين',
+                'students': 'الطلاب',
+                'classes': 'الفصول',
+                'subjects': 'المواد',
+                'assignments': 'التوزيعات',
+                'attendance': 'التحضير',
+                'substitutions': 'حصص الانتظار',
+                'referrals': 'الإحالات',
+                'evidence': 'الشواهد',
+                'seasons': 'المواسم',
+                'calendar': 'الخطة',
+                'alerts': 'التنبيهات',
+                'stats': 'الإحصائيات',
+                'status': 'الحالات',
+                'format': 'التنسيق',
+                'csv': 'CSV',
+                'logs': 'سجل النشاطات',
+                'upgrade': 'الترقيات'
+            };
+            return names[cat] || cat;
+        }
+        
+        function toggleFunction(header) {
+            header.classList.toggle('expanded');
+            const details = header.nextElementSibling;
+            details.classList.toggle('expanded');
+        }
+        
+        function filterCategory(cat) {
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            displayFunctions(cat, document.getElementById('searchInput').value);
+        }
+        
+        function toggleAll() {
+            const expanded = document.querySelector('.function-header.expanded') !== null;
+            document.querySelectorAll('.function-header').forEach(header => {
+                if (expanded) {
+                    header.classList.remove('expanded');
+                    header.nextElementSibling.classList.remove('expanded');
+                } else {
+                    header.classList.add('expanded');
+                    header.nextElementSibling.classList.add('expanded');
+                }
+            });
+        }
+        
+        // البحث
+        document.getElementById('searchInput').addEventListener('keyup', function() {
+            const activeCat = document.querySelector('.category-btn.active')?.innerText || 'الكل';
+            const catMap = {
+                'الكل': 'all',
+                'قاعدة البيانات': 'database',
+                'الأمان': 'security',
+                'المستخدمين': 'users',
+                'الطلاب': 'students',
+                'الفصول': 'classes',
+                'المواد': 'subjects',
+                'التوزيعات': 'assignments',
+                'التحضير': 'attendance',
+                'حصص الانتظار': 'substitutions',
+                'الإحالات': 'referrals',
+                'الشواهد': 'evidence',
+                'المواسم': 'seasons',
+                'الخطة': 'calendar',
+                'التنبيهات': 'alerts',
+                'الإحصائيات': 'stats',
+                'الحالات': 'status',
+                'التنسيق': 'format',
+                'CSV': 'csv',
+                'سجل النشاطات': 'logs',
+                'الترقيات': 'upgrade'
+            };
+            displayFunctions(catMap[activeCat] || 'all', this.value);
+        });
+        
+        // عرض الكل عند التحميل
+        displayFunctions('all');
+    </script>
+</body>
+</html>
